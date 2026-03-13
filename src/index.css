@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-stroke: var(--border);
+  --color-primary: #6366f1;
+  --color-secondary: #4f46e5;
+  --color-accent: #f43f5e;
+  --color-text: var(--text-base);
+  --color-text-muted: var(--text-muted);
+  --color-text-contrast: #ffffff;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text-base: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+}
+
+.dark {
+  --bg: #0b0f1a;
+  --surface: #161c2d;
+  --text-base: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #1e293b;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-bold tracking-tight text-text;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-surface border border-stroke shadow-sm;
+    background-color: var(--surface);
+  }
+
+  .btn-primary {
+    @apply px-6 py-2 bg-primary hover:bg-secondary text-white rounded-xl transition-all duration-300 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 font-semibold leading-tight;
+  }
+
+  .btn-outline {
+    @apply px-6 py-2 border border-stroke hover:border-primary/50 hover:bg-primary/5 text-text rounded-xl transition-all duration-300 font-semibold;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
